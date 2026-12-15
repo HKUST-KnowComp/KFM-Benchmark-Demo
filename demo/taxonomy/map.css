@@ -83,3 +83,32 @@
  #taxonomy .km-row:has(.km-cell:enabled) .km-rowhead{color:var(--teal)}
  #taxonomy .km-row:not(:has(.km-cell:enabled)){display:none}
 }
+#taxonomy .km-win0{--accent:#265884;--shade:#eaf2fa;--stroke:#c6d9ed;--dot:#507dab;--bar:#91bce6}
+#taxonomy .km-win1{--accent:#006452;--shade:#dbf3eb;--stroke:#a4d9c9;--dot:#11836b;--bar:#67dfbc}
+#taxonomy .km-win2{--accent:#754009;--shade:#fff0d4;--stroke:#f1cd8a;--dot:#c97a1f;--bar:#ffcb7e}
+#taxonomy .km-win3{--accent:#5e5389;--shade:#f0edf9;--stroke:#d4c9ee;--dot:#8671af}
+#taxonomy .km-score{width:100%}
+#taxonomy .km-cell small{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
+#taxonomy .km-cell em{margin:0;font-size:12px;padding:1px 5px}
+#taxonomy .km-cell{gap:12px;min-height:98px}
+#taxonomy .km-key,#taxonomy .km-key>div{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+#taxonomy .km-key{justify-content:space-between;color:var(--faint);font-size:13px;margin:0 0 18px}
+#taxonomy .km-key i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--dot);margin-right:6px}
+#taxonomy .km-key select{border:1px solid var(--line);border-radius:6px;background:white;padding:5px 6px;color:var(--navy);font:inherit}
+#taxonomy .km-line{display:grid;align-items:center;gap:7px;grid-template-columns:86px 1fr 61px;font-size:13px;margin:7px 0;font-variant-numeric:tabular-nums}
+#taxonomy .km-track{background:#ffffff22;height:7px;position:relative;border-radius:3px}
+#taxonomy .km-track i{position:absolute;height:100%;background:var(--bar);border-radius:3px}
+#taxonomy .km-line strong{text-align:right;color:var(--bar)}
+#taxonomy .km-method{font-size:12px;color:#b8d2d6;border-bottom:1px solid #ffffff38;padding:4px 0 9px;margin-bottom:10px}
+#taxonomy .km-links{margin-top:14px}
+@media(max-width:1140px){#taxonomy .km-cell small{font-size:12px}#taxonomy .km-cell em{font-size:10px}}
+@media(max-width:695px){#taxonomy .km-cell{gap:6px}#taxonomy .km-key{font-size:12px}#taxonomy .km-key>div{gap:6px 10px}}
+
+#taxonomy .km-pick{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:9px 0 12px}
+#taxonomy .km-pick select{color:#b7fae5;border:1px solid #50828a;border-radius:6px;background:#163945;font:inherit;padding:4px 6px;max-width:100%}
+#taxonomy .km-pick span{font-size:11px;opacity:.9}
+#taxonomy .km-unit{font-size:11px;display:block;text-align:left;color:var(--faint);margin-top:4px}
+
+#taxonomy .km-stability{margin:8px 0 12px;font-size:12px;color:#bbd0d5}
+#taxonomy .km-stability span{font-weight:650;font-size:13px;color:#8beaCE;font-variant-numeric:tabular-nums}
+#taxonomy .km-stability span+span{color:#ffcb7e}

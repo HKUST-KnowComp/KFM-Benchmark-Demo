@@ -19,23 +19,60 @@
   ];
   const icon = i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
   const states = {
-    all:["全部","All"],measured:["已有实测","Measured"],partial:["部分覆盖","Partial"],
-    planned:["待评测","Open"],llm:["已测 LLM","LLM tested"]
+    all:["全部方向","All tasks"], newer:["本轮补齐","New coverage"],
+    exact:["精确参照","Exact reference"], policy:["行动与收益","Decisions"]
   };
-  const glyph = {measured:"✓",partial:"◐",planned:"○"};
-  const matches=(r,f)=>f==="all" || (f==="llm" ? r.llm : r.status===f);
-  let filter = "all", active = "infer-kg";
+  const exact = new Set(["infer-table","infer-kg","infer-rules","optimize-kg","optimize-rules","optimize-table"]);
+  const matches=(r,f)=>f==="all" || (f==="newer" ? r.added : f==="exact" ? exact.has(r.id) : r.id.startsWith("decide-"));
+  const names={
+    accuracy:["准确率","Accuracy"],ap:["平均精度 AP","Average precision"],
+    optimal:["可行最优率","Optimal & feasible"],ips:["IPS 点击率","IPS click rate"],
+    cost:["平均成本","Mean cost"],utility:["平均效用","Utility"],
+    auc:["ROC 曲线面积","AUROC"],brier:["布里尔分数","Brier score"],
+    mrr:["平均倒数排名","MRR"],feasible:["可行率","Feasibility"],
+    gap:["最优差距","Objective gap"],program:["程序匹配率","Program match"],
+    snips:["自归一化点击率","SNIPS CTR"],review:["人工复核率","Review rate"],
+    false_accept:["误受理率","False accept rate"],false_reject:["误拒率","False reject rate"],
+    no_review:["不转人工的成本","Cost without review"],double_budget:["20% 名额的成本","Cost at 20% cap"],
+    high_fee:["人工费 0.5 的成本","Cost at fee 0.5"],symmetric:["错误同价的成本","Equal penalty cost"],
+    nonzero_exact:["非零题准确率","Nonzero accuracy"],zero_exact:["零值题准确率","Zero accuracy"],
+    macro_recall:["宏平均召回率","Macro recall"],
+    violation:["违规率","Violation rate"],regret:["后悔值","Regret"]
+  };
+  let filter = "all", active = "decide-text", seed=0;
+  const costKeys=["cost","high_fee","symmetric","no_review","double_budget","regret"];
+  const raw=k=>costKeys.includes(k)||k==="utility"||k==="brier";
+  const metricLabel=k=>names[k][lang]+(k==="review"?"":costKeys.includes(k)||["gap","violation","false_accept","false_reject","brier"].includes(k)?" ↓":" ↑");
+  const number=(k,v)=>raw(k)?v.toFixed(3):(100*v).toFixed(["ips","snips"].includes(k)?3:2)+"%";
+  const values=(r,k=r.study.metric)=>r.study.scores[k].map((a,i)=>a[i===0?0:seed]);
+  let detailMetric="";
+  function leaders(r){
+    const v=values(r), score=r.study.metric==="cost"?Math.min(...v):Math.max(...v);
+    const top=v.map((x,i)=>x===score?i:-1).filter(i=>i!==-1);
+    return top.length>1?3:top[0];
+  }
+  function tile(r){
+    const labels=[T("参照","Ref"),"1.7B","4B",T("并列","Tie")];
+    const winner=leaders(r), k=r.study.metric;
+    const best=winner===3?(k==="cost"?Math.min(...values(r)):Math.max(...values(r))):values(r)[winner];
+    return '<small><em>'+labels[winner]+'</em> '+number(k,best)+'</small><span class="km-unit">'+metricLabel(k)+'</span>';
+  }
   function readState(){
     const u=new URL(location.href);
     filter=Object.hasOwn(states,u.searchParams.get("show")) ? u.searchParams.get("show") : "all";
+    seed=Math.max(0,["avg","7","17","29"].indexOf(u.searchParams.get("seed")));
     const list=rows.filter(r=>matches(r,filter));
-    active=(list.find(r=>r.id===u.searchParams.get("cell")) || list.find(r=>r.id==="infer-kg") || list[0]).id;
+    active=(list.find(r=>r.id===u.searchParams.get("cell")) || list.find(r=>r.id==="decide-text") || list[0]).id;
+    const k=u.searchParams.get("metric");
+    if(k && Object.hasOwn(rows.find(r=>r.id===active).study.scores,k)) detailMetric=k;
   }
   function save(){
     const u=new URL(location.href);
     u.searchParams.set("cell",active);
     u.searchParams.set("lang",lang?"en":"zh");
     if(filter==="all") u.searchParams.delete("show"); else u.searchParams.set("show",filter);
+    if(detailMetric) u.searchParams.set("metric",detailMetric); else u.searchParams.delete("metric");
+    if(seed) u.searchParams.set("seed",["avg","7","17","29"][seed]); else u.searchParams.delete("seed");
     if(root.dataset.home) u.hash="taxonomy";
     try { history.replaceState(null,"",u); } catch { /* file: browsers may restrict history */ }
   }
@@ -43,41 +80,53 @@
     return '<a href="'+path+'">'+safe(label)+' <span aria-hidden="true">↗</span></a>';
   }
   function panel(){
-    const i=rows.findIndex(r=>r.id===active), r=rows[i], status=states[r.status][lang];
-    const labels=[T("查看报告","Read study"),T("相关证据","Related evidence"),T("延伸阅读","Further reading")];
-    if(r.status==="planned") labels[0]=T("相关基础工作","Related work");
+    const i=rows.findIndex(r=>r.id===active), r=rows[i], k=detailMetric || r.study.metric;
+    const v=values(r,k), labels=[T("参照","Ref."),...r.llm];
+    const lo=Math.min(0,...v), hi=raw(k)||["ips","snips"].includes(k)?Math.max(0,...v):1;
+    const pos=x=>100*(x-lo)/(hi-lo||1);
+    const bars=v.map((x,j)=>`<div class="km-line km-win${j}">
+      <span>${safe(labels[j])}</span><div class="km-track"><i style="left:${pos(Math.min(0,x))}%;width:${Math.abs(pos(x)-pos(0))}%"></i></div>
+      <strong>${number(k,x)}</strong></div>`).join("");
     const view=r.view.replace("index.html#", "index.html?lang="+(lang?"en":"zh")+"#");
-    const model=r.llm ? '<span class="km-badge">'+safe(r.llm)+'</span>' : "";
-    return '<div class="km-overline">'+safe(axes[Math.floor(i/4)][lang])+'　/　'+safe(cols[i%4][lang])+'</div>'+
-      '<h2>'+safe(r.title[lang])+'</h2><div class="km-status '+r.status+'">'+glyph[r.status]+' '+status+model+'</div>'+
-      '<p>'+safe(r.evidence[lang])+'</p><div class="km-sub">'+T("下一步","Next test")+'</div><p>'+safe(r.gap[lang])+'</p>'+
-      '<div class="km-metric"><span>'+ (r.status==="measured"?T("评分指标","Metrics"):T("拟评指标","Proposed metrics"))+'</span><b>'+safe(r.metrics)+'</b></div>'+
-      '<div class="km-links">'+(view?link(base+view,T("交互结果","Explore")):"")+r.docs.map((d,j)=>link(repo+"docs/"+d+".md",labels[j])).join("")+'</div>';
+    return `<div class="km-overline">${axes[Math.floor(i/4)][lang]}　/　${cols[i%4][lang]} · n = ${r.study.n.toLocaleString("en")}</div>
+      <h2>${safe(r.title[lang])}</h2>
+      <div class="km-sub km-pick">${Object.keys(r.study.scores).length===1?metricLabel(k):
+        `<select data-metric aria-label="${T("切换详情指标","Detail metric")}">${[r.study.metric,...Object.keys(r.study.scores).filter(x=>x!==r.study.metric)].map(x=>
+        `<option value="${x}" ${x===k?"selected":""}>${metricLabel(x)}</option>`).join("")}</select>`}
+        <span>${seed?"Seed "+[0,7,17,29][seed]:T("三种子均值","3-seed mean")}</span></div>
+      ${bars}
+      <div class="km-method">${exact.has(active)?T("精确参照","Exact reference"):T("参照","Reference")} · ${safe(r.study.baseline)}</div>
+      <div class="km-stability">${T("三次顺序中答案有变化","Changed across orders")}<br>
+        ${r.study.changed.map((x,j)=>`<span>${j?"4B":"1.7B"}　${(x*100).toFixed(1)}%</span>`).join("　")}</div>
+      <p>${safe(r.evidence[lang])}</p><div class="km-sub">${T("适用边界","Scope")}</div><p>${safe(r.gap[lang])}</p>
+      <div class="km-links">${link(repo+"docs/matrix-results.md",T("本轮结果","Results"))}
+      ${link(repo+"docs/matrix-protocol.md",T("评分协议","Protocol"))}
+      ${view?link(base+view,T("相关实验","Related lab")):link(repo+"docs/"+r.docs[0]+".md",T("前期工作","Prior study"))}</div>`;
   }
   function refresh(){
     root.querySelectorAll("[data-filter]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.filter===filter));
     root.querySelectorAll("[data-cell]").forEach((el,i)=>{
       el.setAttribute("aria-pressed",el.dataset.cell===active);
-      el.disabled=!matches(rows[i],filter);
+      const r=rows[i];
+      el.disabled=!matches(r,filter);
+      el.className="km-cell km-win"+leaders(r);
+      el.querySelector(".km-score").innerHTML=tile(r);
+      el.setAttribute("aria-label",[axes[Math.floor(i/4)][lang],cols[i%4][lang],r.title[lang],
+        metricLabel(r.study.metric),el.querySelector(".km-score").textContent].join(" · "));
     });
     root.querySelector(".km-detail").innerHTML=panel();
-    root.querySelector(".km-hint").textContent=filter==="llm"
-      ?T("仅标出有语言模型实测的子任务。点击高亮格查看具体模型和实验。","Select a highlighted cell for the language model and its evaluation.")
-      :T("点击任一高亮格查看依据。格数代表研究方向，不能相加为数据集数。","Select a highlighted cell for evidence. Counts refer to research areas, not datasets.");
+    root.querySelector(".km-hint").textContent=T("格内显示主指标最好的方法和分数，成本取最低。点击查看三方对照与顺序敏感性。仅在同格内比较。","Each cell shows the best result on its own metric (lower cost wins). Switch metrics in the detail view. Compare within each cell only.");
   }
   function render(){
     root.lang=lang?"en":"zh-CN";
     const filters=Object.entries(states).map(([key,text])=>'<button data-filter="'+key+'" class="'+key+'">'+
-      (glyph[key]?'<b aria-hidden="true">'+glyph[key]+'</b> ':"")+text[lang]+' <span>'+rows.filter(r=>matches(r,key)).length+'</span></button>').join("");
+      text[lang]+' <span>'+rows.filter(r=>matches(r,key)).length+'</span></button>').join("");
     const grid=axes.map(([zh,en],i)=>{
       const name=T(zh,en);
       return '<div class="km-row"><div class="km-rowhead"><strong>'+name+'</strong><small>'+T(en,zh)+'</small></div>'+
       rows.slice(4*i,4*i+4).map((r,j)=>{
-        const status=states[r.status][lang];
-        return '<button class="km-cell '+r.status+'" data-cell="'+r.id+'" aria-controls="km-focus" aria-label="'+
-          safe([name,cols[j][lang],r.title[lang],status].join(" · "))+'">'+
-          '<span class="km-mobile">'+cols[j][lang]+'</span><strong>'+safe(r.title[lang])+'</strong><small>'+
-          '<b aria-hidden="true">'+glyph[r.status]+'</b> '+status+(r.llm?' <em>LLM</em>':'')+'</small></button>';
+        return `<button class="km-cell" data-cell="${r.id}" aria-controls="km-focus">
+          <span class="km-mobile">${cols[j][lang]}</span><strong>${safe(r.title[lang])}</strong><span class="km-score"></span></button>`;
       }).join("")+'</div>';
     }).join("");
     root.innerHTML=`
@@ -86,7 +135,9 @@
         <h1>${T("知识表示 × 模型能力","Knowledge representations × capabilities")}</h1>
         <p>${T("同一份知识换一种表达，模型还能用它预测、推断、优化和决策吗？","Can a model use the same knowledge to predict, infer, optimize and decide when its representation changes?")}</p>
       </div><button class="km-language" data-lang-switch>${T("English","中文")}</button></div>
-      <div class="km-filters" role="group" aria-label="${T("按进度筛选","Filter by status")}">${filters}</div>
+      <div class="km-filters" role="group" aria-label="${T("按任务筛选","Filter tasks")}">${filters}</div>
+      <div class="km-key"><div>${[T("任务参照","Reference"),"Qwen3-1.7B","Qwen3-4B",T("并列","Tie")].map((name,i)=>'<span class="km-win'+i+'"><i></i>'+name+'</span>').join("")}</div>
+        <label>${T("选项顺序","Option order")} <select data-seed>${[T("三种子均值","Mean of 3"),"Seed 7","Seed 17","Seed 29"].map((name,i)=>'<option value="'+i+'" '+(i===seed?'selected':'')+'>'+name+'</option>').join("")}</select></label></div>
       <div class="km-layout">
         <div><div class="km-colhead"><span>${T("能力 ↓","Ability ↓")}</span>${cols.map((c,i)=>'<span>'+icon(i)+c[lang]+'</span>').join("")}</div>
         ${grid}<div class="km-hint"></div></div>
@@ -101,26 +152,33 @@
           <p>${T("冻结共享编码器迁移到 BIRD 的 1,534 道问题后，所需表和列的完整召回率@16 为 11.89%，低于词法检索的 17.01%。这是检索结果，不能当成 SQL 执行准确率。跨任务迁移仍待验证。","On 1,534 BIRD questions, frozen transfer recovered all required tables and columns at 16 in 11.89% of cases, versus 17.01% for lexical retrieval. This measures retrieval, not SQL execution. Cross-task transfer is still open.")}</p>
           ${link(repo+"docs/unified-delivery.md",T("迁移实验","Transfer study"))}
         </details>
-        <details><summary>${T("还要测哪些 LLM？","Which LLMs should we compare?")}</summary>
-          <p>${T("已有词法约束生成与工作簿编辑两组语言模型实验。下一步优先比较原文直接决策、冻结文本编码器加分类器，以及相同工具下的混合模型。Jev 仅用公开来源。","Language models have been evaluated on constrained generation and workbook editing. Next compare direct decisions, frozen text encoders with classifiers and hybrid systems under matched tool access. Only public Jev sources are in scope.")}</p>
-          ${link(repo+"docs/knowledge-map.md#llm",T("待测对照方案","Proposed comparisons"))}
+        <details><summary>${T("LLM 怎样作答？","How did the LLMs respond?")}</summary>
+          <p>${T("两个冻结模型按候选字母的分数作答，三个种子只改变选项顺序。文本决策共用域外分数，文本建模共用整数求解器。","Both frozen models rank answer letters. Seeds shuffle the options. Routing reuses OOS scores and text optimization uses the same integer solver.")}</p>
+          ${link(repo+"docs/matrix-protocol.md",T("方法和边界","Methods and limits"))}
         </details>
       </div>
       <div class="km-credit">Built with PriorLabs-TabPFN. ${T("TabPFN v3.5 结果仅供非商业研究。每项沿用原协议，指标不跨格汇总。","TabPFN v3.5 results are for noncommercial research only. No cross-task total.")}</div>`;
     refresh();
   }
+  root.addEventListener("change",e=>{
+    if(e.target.matches("[data-metric]")){
+      detailMetric=e.target.value; refresh(); save();
+      root.querySelector("[data-metric]").focus({preventScroll:true});
+    }
+    if(e.target.matches("[data-seed]")){ seed=Number(e.target.value); refresh(); save(); }
+  });
   root.addEventListener("click",e=>{
     const btn=e.target.closest("button");
     if(!btn || btn.disabled) return;
     if(btn.hasAttribute("data-lang-switch")){
       lang=1-lang; render(); root.querySelector("[data-lang-switch]").focus({preventScroll:true});
     }else if(btn.dataset.filter){
-      filter=btn.dataset.filter;
+      detailMetric=""; filter=btn.dataset.filter;
       const list=rows.filter(r=>matches(r,filter));
       if(!list.some(r=>r.id===active)) active=list[0].id;
       refresh();
     }else if(btn.dataset.cell){
-      active=btn.dataset.cell; refresh();
+      detailMetric=""; active=btn.dataset.cell; refresh();
       if(matchMedia("(max-width:1000px)").matches){
         const detail=root.querySelector(".km-detail");
         btn.insertAdjacentElement("afterend",detail);
