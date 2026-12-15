@@ -134,6 +134,7 @@
         <div class="km-overline">KFM BENCHMARK　 /　 KNOWLEDGE FOUNDATION MODEL BENCHMARK</div>
         <h1>${T("知识表示 × 模型能力","Knowledge representations × capabilities")}</h1>
         <p>${T("同一份知识换一种表达，模型还能用它预测、推断、优化和决策吗？","Can a model use the same knowledge to predict, infer, optimize and decide when its representation changes?")}</p>
+        <a class="km-pair" href="${base}complementary/index.html${lang?"?lang=en":""}">${T("互补考题 · 少一项信息，为什么最多只能答对 12.5%？","Complementary evidence · Why does one missing source cap accuracy at 12.5%?")} ↗</a>
         <a class="km-pair" href="${base}prototype/index.html${lang?"?lang=en":""}">${T("G1–G3 · 训练实验，比较九种模型变体","G1–G3 · Compare nine trained model variants")} ↗</a>
         <a class="km-pair" href="${base}design/index.html${lang?"?lang=en":""}">${T("G1–G6 · 六项设计实验与 17 组对照","G1–G6 · Six design studies and 17 comparisons")} ↗</a>
         <a class="km-pair" href="${base}guide/index.html${lang?"?lang=en":""}">${T("三分钟导览 · 六个案例与八示例迁移实验","Research guide · Six cases and eight-shot transfer")} ↗</a>
