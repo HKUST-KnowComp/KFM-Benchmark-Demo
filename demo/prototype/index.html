@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KFM Benchmark · 模型训练实验</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M1 6h11v11H1zM15 6h16v11H15zM1 20h16v7H1z" fill="currentColor"/>
+        <path d="M20 20h11v7H20z" fill="#f29b45"/>
+      </svg>
+      KFM Benchmark
+    </div>
+    <a id="history" href="../design/index.html">历史回放</a>
+    <button id="lang" type="button">English</button>
+  </header>
+  <main>
+    <div class="heading">
+      <h1 id="heading">模型训练实验</h1>
+      <a id="docs" href="https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/prototype/README.md" hreflang="zh-CN">方法与复现 ↗</a>
+    </div>
+    <nav id="tabs"></nav>
+    <article aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p id="scope"></p>
+      <div class="controls">
+        <div id="split" role="group"></div>
+        <label><span id="taskLabel"></span><select id="task"></select></label>
+        <label><span id="metricLabel"></span><select id="metric"></select></label>
+        <label><span id="seedLabel"></span><select id="seed"></select></label>
+      </div>
+      <div class="comparison">
+        <section class="plot" aria-labelledby="metricName">
+          <div class="axis">
+            <h3 id="metricName"></h3>
+            <span id="direction"></span>
+          </div>
+          <div id="chart" role="list"></div>
+          <p id="explain"></p>
+        </section>
+        <aside aria-live="polite" aria-atomic="true">
+          <h3 id="contrast"></h3>
+          <div class="number"><strong id="delta"></strong><span id="units"></span></div>
+          <p id="reading"></p>
+          <div id="detail"></div>
+        </aside>
+      </div>
+      <section class="notes">
+        <h3 id="limitTitle"></h3>
+        <p id="limit"></p>
+      </section>
+    </article>
+    <noscript>请启用 JavaScript 查看实验。 Please enable JavaScript to view the experiments.</noscript>
+  </main>
+</body>
+</html>

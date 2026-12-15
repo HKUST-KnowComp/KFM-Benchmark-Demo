@@ -24,6 +24,7 @@ h2 {font-size: clamp(22px,2.2vw,27px)}
 h3 {font-size: 14px}
 p,footer {color: var(--muted)}
 a {font-weight: 650; color: var(--teal); text-underline-offset: .25em}
+#training {color: #a6f3dc; font-size: 14px}
 a:hover {text-decoration-thickness: 2px}
 button {
   font: inherit;

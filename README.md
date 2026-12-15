@@ -2,6 +2,10 @@
 
 [Three-minute research guide](demo/guide/index.html?lang=en) · [三分钟研究导览](demo/guide/index.html) · [Matched eight-shot comparison](demo/guide/index.html?lang=en#experiment) · [Technical overview](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/REPORT.md)
 
+[Training experiments](demo/prototype/index.html?lang=en) · [G1–G3 训练实验](demo/prototype/index.html) · [Protocol and results](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/prototype/README.md)
+
+Compare nine variants trained from scratch across three seeds. On held-out rule prompts, structured features alone reached 99.08% correct in both orders. In [message routing](demo/prototype/index.html?lang=en#g3), compare retrieval and risk-aware training under a fixed review budget.
+
 [Six design experiments](demo/design/index.html?lang=en) · [六项设计实验](demo/design/index.html) · [Methods and data](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/design/README.md)
 
 Explore 17 comparisons across representation, model fusion, calibration, optimization, adaptation and execution feedback. In [message routing](demo/design/index.html?lang=en#g3), calibration cuts costs when human review is available and raises costs when it is disabled under the same 5-to-1 error costs.

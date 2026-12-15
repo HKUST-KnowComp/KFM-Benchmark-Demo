@@ -136,6 +136,10 @@ function renderExperiment() {
   for (const id of ["title", "question", "scope", "limit"]) set(id, t(report[id], text[id]));
   const value = (p, r) => format(report.panels[p], report.panels[p].rows[r].value);
   set("finding", english ? text.finding(value) : report.finding);
+  const training = $("training");
+  training.hidden = !["g1", "g2", "g3"].includes(report.id);
+  training.href = "../prototype/index.html" + t("", "?lang=en") + "#" + report.id;
+  training.textContent = t("查看同一假设的训练实验 ↗", "Compare trained variants ↗");
   $("docs").href = "https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/design/" + report.id + ".md";
   $("panels").replaceChildren(...report.panels.map((panel, index) => {
     const button = document.createElement("button");
