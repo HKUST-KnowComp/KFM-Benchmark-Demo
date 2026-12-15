@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>KFM Benchmark Demo</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./replays.css">
+  <script defer src="./results.js"></script>
+  <script defer src="./replays.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <button class="skip" type="button">Skip to results</button>
+  <header>
+    <div class="container top">
+      <a class="brand" href="#leaderboard">
+        <img src="./mark.svg" alt="" width="34" height="34">
+        KFM Benchmark <span>Demo</span>
+      </a>
+
+      <nav aria-label="Explorers">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#playground">TabPFN Playground</a>
+        <a href="#pareto">Pareto Explorer</a>
+        <a href="#search">Neural Search</a>
+        <a href="#posterior">Posterior Inference</a>
+      </nav>
+      <a class="repo" href="../knowledge/index.html">Knowledge tasks ↗</a>
+    </div>
+    <div class="hero">
+      <div class="container heading">
+        <div>
+          <div class="eyebrow"><span id="chapter"></span>Precomputed replay</div>
+          <h1 id="title">KFM Benchmark Demo</h1>
+          <p id="subtitle">Interactive results from recorded experiments.</p>
+        </div>
+        <svg id="surface" viewBox="0 0 540 225" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="content" tabindex="-1">
+    <div hidden id="preview">Preview build · Includes test runs. Exclude from research comparisons.</div>
+    <div hidden id="terms"><strong>Built with PriorLabs-TabPFN</strong><span>Aggregate results only</span><span id="nc">TabPFN v3.5 · Noncommercial use only</span></div>
+    <noscript>Enable JavaScript to explore these results.</noscript>
+    <section hidden id="leaderboard" aria-labelledby="title"></section>
+    <section hidden id="playground" aria-labelledby="title"></section>
+    <section hidden id="pareto" aria-labelledby="title"></section>
+    <section hidden id="search" aria-labelledby="title"></section>
+    <section hidden id="posterior" aria-labelledby="title"></section>
+  </main>
+  <footer class="container">
+    <details>
+      <summary>Report provenance &amp; data credits</summary>
+      <div id="provenance"></div>
+    </details>
+    <p><a href="../../#research">All demos</a> · <a href="../../#figures">Figures</a> · <a href="https://github.com/HKUST-KnowComp/KFM-Benchmark-Demo">GitHub ↗</a> · <a href="https://github.com/HKUST-KnowComp/KFM-Benchmark-Demo#license">Data licenses ↗</a></p>
+  </footer>
+</body>
+</html>

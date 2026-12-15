@@ -1,0 +1,102 @@
+.rp-header,.rp-player,.rp-frontier,.rp-stats,.rp-words {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+}
+.rp-header { margin-bottom:18px; gap:14px 22px; align-items:end }
+.rp-header label { display:grid; gap:5px }
+.rp-header select,.rp-frontier select { font-size:14px }
+.rp-header p,.rp-note { color:var(--muted); font-size:13px }
+.rp-header p { padding-bottom:2px }
+.rp-note { margin-top:10px; line-height:1.55 }
+.rp-panel { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px }
+.rp-decoders { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px }
+.rp-decoders button,.rp-player button:not(.rp-play) {
+  color:var(--ink); background:var(--paper); border:1px solid #c8d6d6;
+}
+.rp-decoders button { text-align:left; padding:12px 16px; border-radius:10px }
+.rp-decoders button[aria-pressed=true] {
+  border-color:var(--teal); box-shadow:inset 0 0 0 1px var(--teal); background:var(--tint);
+}
+.rp-decoders strong { display:block; font-size:16px }
+.rp-decoders span { display:block; color:var(--muted); font-size:13px; font-weight:500; margin-top:3px }
+.rp-decoders span:last-child { font:12px/1.5 var(--mono) }
+.rp-intro { font-size:14px; margin:0 0 16px }
+.rp-player { gap:8px; margin-bottom:18px; font-size:14px }
+.rp-play { min-width:74px }
+.rp-player input { flex:1 1 120px; min-width:0; accent-color:var(--teal); cursor:pointer; padding:0; margin:0 8px }
+.rp-player output { font:600 13px var(--mono); color:var(--teal); min-width:92px }
+.rp-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(20px,4vw,48px);
+  margin-top:22px; border-top:1px solid var(--line); padding-top:20px }
+.rp-grid>* { min-width:0 }
+.rp-words { gap:6px; align-items:stretch }
+.rp-words>div { display:grid; flex:1 1 84px; background:var(--bg); padding:9px 5px;
+  border:1px solid transparent; border-radius:7px; text-align:center; font-size:13px; overflow-wrap:anywhere }
+.rp-words span,.rp-words small { font:600 13px/1.3 var(--mono); color:var(--teal); margin-top:6px }
+.rp-words small { font-size:12px; font-weight:400; color:var(--muted) }
+.rp-words .rp-active,.rp-stages .rp-active { border-color:var(--teal); background:var(--tint) }
+.rp-words .rp-Broken,.rp-Broken { color:var(--orange) }
+.rp-Met { color:var(--teal) }
+.rp-Open { color:var(--muted) }
+.rp-rules,.rp-stages { padding:0; margin:12px 0; list-style:none; font-size:14px }
+.rp-rules li { display:grid; grid-template-columns:58px 1fr; gap:6px; padding:10px 0;
+  border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.rp-stages { margin:0 }
+.rp-stages li { padding:13px; background:var(--bg); border:1px solid transparent; border-radius:8px; margin-bottom:8px }
+.rp-stages b { display:block; font-size:15px; margin-bottom:3px }
+.rp-frontier { justify-content:space-between; margin-bottom:10px }
+.rp-frontier select { margin-left:8px }
+.rp-stats { justify-content:space-around; gap:8px; background:var(--bg); border-radius:7px; padding:10px; margin:8px 0 }
+.rp-stats dt { font-size:12px; color:var(--muted) }
+.rp-stats dd { font:600 13px var(--mono); margin:4px 0 0 }
+.rp-tree,.rp-curve { display:block; width:100%; margin-top:10px; font:14px var(--mono); fill:var(--muted) }
+.rp-tree { text-anchor:middle; font-weight:500 }
+.rp-word { font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:var(--ink) }
+.rp-tree rect { fill:var(--bg); stroke:var(--line) }
+.rp-tree path { fill:none; stroke:#aebec4; stroke-width:1.5 }
+.rp-tree .rp-on rect { fill:var(--teal); stroke:var(--teal) }
+.rp-tree .rp-on text { fill:white }
+.rp-tree .rp-route { stroke-width:3; stroke:var(--teal) }
+.rp-clouds { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px }
+.rp-clouds article { background:#f7f9f9; padding:12px; border:1px solid transparent; border-radius:9px }
+.rp-clouds .rp-fresh { border-color:var(--series) }
+.rp-clouds h3,.rp-estimates tbody th { color:var(--series); font-weight:650 }
+.rp-clouds h3 { font-size:16px }
+.rp-clouds div { color:var(--muted); font-size:13px; margin-top:4px }
+.rp-clouds strong { color:var(--ink); font:600 14px var(--mono) }
+.rp-clouds svg { display:block; width:100%; margin:8px auto }
+.rp-estimates { width:100%; border-collapse:collapse; text-align:right; font-size:14px; margin-top:14px }
+.rp-estimates th,.rp-estimates td { padding:10px 5px; border-bottom:1px solid var(--line) }
+.rp-estimates th:first-child { text-align:left; padding-left:0 }
+.rp-estimates thead { color:var(--muted); font-size:12px }
+.rp-estimates td { font:13px var(--mono) }
+@media(prefers-reduced-motion:no-preference) {
+  .rp-clouds .rp-fresh svg,.rp-tree .rp-on,.rp-words .rp-active,.rp-stages .rp-active {
+    animation:rp-enter .3s ease-out;
+  }
+  @keyframes rp-enter { from { opacity:.45 } to { opacity:1 } }
+}
+@media(max-width:980px) {
+  .rp-grid { grid-template-columns:1fr }
+  .rp-tree,.rp-curve { max-width:620px; margin-inline:auto }
+  .rp-clouds { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .rp-header { gap:12px }
+}
+@media(max-width:760px) {
+  .rp-panel { padding:14px }
+  .rp-decoders,.rp-clouds { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .rp-decoders button,.rp-clouds article { padding:9px }
+  .rp-decoders span,.rp-clouds div { font-size:12px }
+  .rp-decoders strong,.rp-clouds h3 { font-size:14px }
+  .rp-player { display:grid; grid-template-columns:repeat(4,1fr); gap:8px 6px }
+  .rp-player button,.rp-player select { min-width:0; padding:6px 3px; font-size:13px }
+  .rp-player input { grid-column:span 2; width:100%; margin:0 }
+  .rp-player output { font-size:12px; min-width:0; text-align:center }
+  .rp-estimates th,.rp-estimates td { font-size:12px; padding:8px 3px }
+  .rp-words>div { flex-basis:68px; font-size:12px }
+  .rp-tree,.rp-curve { font-size:16px }
+}
+.rp-guide { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:14px }
+.rp-guide summary { color:var(--teal); font-weight:600 }
+.rp-guide p { color:var(--muted); margin-top:10px }
+@media(max-width:470px) {
+  .rp-curve { font-size:18px }
+}
