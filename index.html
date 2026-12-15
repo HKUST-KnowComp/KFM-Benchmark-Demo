@@ -1,11 +1,47 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KFM · Unified Knowledge Lab</title><meta name="description" content="把图、表、数据库和文档接入统一知识表示，探索可追溯的跨载体计算。"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="research.css"></head><body>
-<header><a class="brand" href="#"><span class="mark">K</span><span>KFM <b>KNOWLEDGE LAB</b></span></a><nav aria-label="主导航"><a href="#walkthrough">演示视频</a><a href="#workbench">交互实验</a><a href="#representation">查看表示</a><a href="#research">评测结果</a></nav><span class="prototype">KFM Benchmark</span></header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KFM · Unified Knowledge Lab</title><meta name="description" content="通过研究影片与交互视图，探索 TabPFN 在标注、生成、推断和工作簿编辑中的表现，以及图、表、数据库与文档的联合计算。"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="research.css"></head><body>
+<header><a class="brand" href="#"><span class="mark">K</span><span>KFM <b>KNOWLEDGE LAB</b></span></a><nav aria-label="主导航"><a href="#beyond">最新影片</a><a href="#walkthrough">研究概览</a><a href="#workbench">交互实验</a><a href="#representation">查看表示</a><a href="#research">评测结果</a></nav><span class="prototype">KFM Benchmark</span></header>
 <main>
-<section class="hero"><div><p class="eyebrow">ONE REPRESENTATION. MANY CARRIERS.</p><h1>数据形式不同，<br>知识可以一起计算。</h1><p class="intro">从图、表、关系数据库到 PDF、Markdown 与图片文字。保留原生结构和证据，用同一套单元与关联，完成跨载体任务。</p><div class="hero-actions"><a class="primary" href="#research">探索 9 个评测视图 ↓</a><a class="video-link" href="#walkthrough">观看 2 分钟演示</a></div><p class="quiet">评测视图回放已记录的模型结果。联合决策实验使用显式规则。</p></div><div class="map" aria-label="六类载体汇入统一知识表示，再用于三类任务"><div class="inputs"><span>Graph <i>方向 · 关系</i></span><span>Table <i>行 · 列 · 类型</i></span><span>Relational DB <i>主键 · 外键</i></span><span>Documents <i>PDF · MD · Text</i></span><span>Image <i>区域 · OCR 文字</i></span><span>JSON <i>嵌套 · 类型</i></span></div><div class="convergence"><span class="axis"></span><div class="core"><small>KNOWLEDGE IR</small><strong>Units<br>+ Links</strong><span>native artifacts · provenance</span></div><div class="outputs"><span>Prediction</span><span>Graph ranking</span><span>SQL & joins</span></div></div></div></section>
+<section class="hero"><div><p class="eyebrow">KFM BENCHMARK · BEYOND TABLES</p><h1>数据形式不同，<br>知识可以一起计算。</h1><p class="intro">TabPFN 给出分数后，算法怎样选出答案？从序列标注、约束生成到后验推断和工作簿编辑，比较四类任务的准确度与耗时。</p>
+<div class="hero-actions"><a class="primary" href="#beyond" data-watch="beyond-video"><span aria-hidden="true">▶　</span>最新影片 · 2 分钟</a><a class="explore" href="demo/beyond/index.html?lang=zh">五个方向对比 TabPFN ↗</a></div>
+<div class="hero-more"><a href="#research">全部评测视图 ↓</a><a href="#walkthrough">研究概览与早期影片 ↓</a></div>
+<p class="quiet">Built with PriorLabs-TabPFN. TabPFN v3.5 结果仅供非商业研究使用。</p></div><div class="map" aria-label="六类载体汇入统一知识表示，再用于三类任务"><div class="inputs"><span>Graph <i>方向 · 关系</i></span><span>Table <i>行 · 列 · 类型</i></span><span>Relational DB <i>主键 · 外键</i></span><span>Documents <i>PDF · MD · Text</i></span><span>Image <i>区域 · OCR 文字</i></span><span>JSON <i>嵌套 · 类型</i></span></div><div class="convergence"><span class="axis"></span><div class="core"><small>KNOWLEDGE IR</small><strong>Units<br>+ Links</strong><span>native artifacts · provenance</span></div><div class="outputs"><span>Prediction</span><span>Graph ranking</span><span>SQL & joins</span></div></div></div></section>
 <div class="thesis"><span>保留结构</span><span>显式对齐</span><span>共享操作</span><span>证据可追溯</span><small>不同任务沿用各自的评分协议</small></div>
+<section id="beyond" class="section walkthrough" aria-labelledby="beyond-title">
+<div class="section-head"><div><p class="eyebrow">BEYOND TABLES · NEW FILM</p><h2 id="beyond-title">超越表格，追踪分数如何变成答案</h2></div><span class="tag mint">2:00 · 英文配音 · 中英字幕</span></div>
+<p class="section-intro">在五个研究方向里对照原基线和 TabPFN v3.5。影片展示词性标注、约束生成、后验推断和工作簿编辑中的具体决策。</p>
+<div class="video-layout">
+<div><video id="beyond-video" controls playsinline preload="none" poster="media/beyond-poster.jpg" aria-label="超越表格，中英双语字幕" aria-describedby="beyond-description">
+<source src="media/beyond.mp4" type="video/mp4">
+请使用下方 MP4 链接打开视频。</video><p class="film-status" role="status" aria-live="polite"></p></div>
+<div class="film-side">
+<nav class="film-chapters" id="beyond-chapters" aria-label="超越表格视频章节"><p>按章节观看</p>
+<a href="media/beyond.mp4#t=0" data-time="0"><span>00:00</span>研究设计</a>
+<a href="media/beyond.mp4#t=13.042" data-time="13.042"><span>00:13</span>序列标注</a>
+<a href="media/beyond.mp4#t=41.875" data-time="41.875"><span>00:41</span>约束生成</a>
+<a href="media/beyond.mp4#t=67.292" data-time="67.292"><span>01:07</span>后验推断</a>
+<a href="media/beyond.mp4#t=90.792" data-time="90.792"><span>01:30</span>工作簿编辑</a>
+<a href="media/beyond.mp4#t=113.917" data-time="113.917"><span>01:53</span>结果解读</a>
+</nav>
+<div class="film-links"><a class="primary" href="demo/beyond/index.html?lang=zh">打开交互视图 ↗</a>
+<a href="demo/beyond/index.html?lang=en" lang="en">Explore in English ↗</a>
+<a href="https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/beyond-results.md">阅读研究报告 ↗</a></div>
+</div></div>
+<div class="video-meta"><p id="beyond-description">英文合成旁白 · 画面含双语字幕 · TabPFN v3.5 结果仅供非商业研究使用</p>
+<div><a href="media/beyond.mp4" download>下载 MP4</a><a href="media/beyond.srt" download>双语字幕 SRT</a><a href="media/beyond.md">双语讲稿</a></div></div>
+</section>
 <section id="research" class="section">
-<div class="section-head"><div><p class="eyebrow">KFM BENCHMARK · 09 INTERACTIVE VIEWS</p><h2>从模型比较到逐步回放</h2></div><a href="#figures">查看 11 组科研图 ↓</a></div>
-<p class="section-intro">演示使用三种子实测记录。可在浏览器中切换条件、比较结果，无需登录或下载模型。</p>
+<div class="section-head"><div><p class="eyebrow">KFM BENCHMARK · INTERACTIVE VIEWS</p><h2>从模型比较到逐步回放</h2></div><a href="#figures">查看科研图集 ↓</a></div>
+<p class="section-intro">“超越表格”的七个中英双语视图展示实测汇总。更多视图提供模型对比与示例回放。无需登录或下载模型。</p>
+<div class="research-grid beyond-grid">
+<a href="demo/beyond/index.html?lang=zh#compare"><small>01　Five comparisons</small><strong>原基线与 TabPFN <span>↗</span></strong><p>展开五个方向，逐项查看新旧方法的分差及评测口径。</p></a>
+<a href="demo/beyond/index.html?lang=zh#matrix"><small>02　Task matrix</small><strong>跨任务矩阵 <span>↗</span></strong><p>按任务、评分方式与种子核对实测值。</p></a>
+<a href="demo/beyond/index.html?lang=zh#search"><small>03　Search replay</small><strong>六种解码策略 <span>↗</span></strong><p>逐步比较解码质量、约束满足率与耗时。</p></a>
+<a href="demo/beyond/index.html?lang=zh#corrections"><small>04　Symbolic corrections</small><strong>约束与纠错 <span>↗</span></strong><p>检查修正与新增错误，比较生成重排的影响。</p></a>
+<a href="demo/beyond/index.html?lang=zh#posterior"><small>05　Posterior</small><strong>后验分布对照 <span>↗</span></strong><p>比较边缘抽样、联合抽样与后续细化。</p></a>
+<a href="demo/beyond/index.html?lang=zh#workbook"><small>06　Spreadsheets</small><strong>工作簿重算 <span>↗</span></strong><p>同一批编辑在静态匹配和公式重算下如何得分？</p></a>
+<a href="demo/beyond/index.html?lang=zh#context"><small>07　Context &amp; cost</small><strong>上下文与成本 <span>↗</span></strong><p>核对支持集大小、准备时间和整批运行成本。</p></a>
+</div>
+<h3 class="earlier">模型比较与知识任务</h3>
 <div class="research-grid">
 <a href="demo/real/index.html#leaderboard"><small>01　Leaderboard</small><strong>模型排行榜 <span>↗</span></strong><p>按任务、支持集大小和种子比较模型。</p></a>
 <a href="demo/real/index.html#playground"><small>02　TabPFN Playground</small><strong>TabPFN 实验台 <span>↗</span></strong><p>改变示例数量，观察精度与耗时。</p></a>
@@ -20,9 +56,11 @@
 <p class="quiet">Built with PriorLabs-TabPFN. TabPFN v3.5 及含其结果的汇总仅供非商业研究使用。<a href="https://github.com/HKUST-KnowComp/KFM-Benchmark-Demo#license">来源与许可 ↗</a></p>
 </section>
 <section class="section" id="figures">
-<div class="section-head"><div><p class="eyebrow">FIGURE GALLERY</p><h2>11 组科研图</h2></div><a href="#walkthrough">两分钟演示视频 ↓</a></div>
-<p class="section-intro">点击图片打开高清原图。PDF 和 SVG 可用于放大查看，CSV 提供对应的逐项结果。含 TabPFN v3.5 的图表仅供非商业研究使用。</p>
+<div class="section-head"><div><p class="eyebrow">FIGURE GALLERY</p><h2>科研图集</h2></div><a href="#walkthrough">研究概览与早期影片 ↓</a></div>
+<p class="section-intro">点击图片打开高清原图。PDF 和 SVG 可用于放大查看，部分图表附有 CSV 逐项结果。含 TabPFN v3.5 的图表仅供非商业研究使用。</p>
 <div class="figure-grid">
+<figure><a href="reports/beyond/beyond-five.png"><img loading="lazy" src="reports/beyond/beyond-five.png" alt="五个子领域原基线与 TabPFN v3.5 的逐行对照"></a><figcaption><strong>五个方向 · 原基线与 TabPFN</strong><div><a href="demo/beyond/index.html?lang=zh#compare">交互</a><a href="reports/beyond/beyond-five.png">PNG</a></div></figcaption></figure>
+<figure><a href="reports/beyond/beyond.png"><img loading="lazy" src="reports/beyond/beyond.png" alt="超越表格 · 序列标注、约束生成、后验推断和工作簿编辑的实测对比"></a><figcaption><strong>超越表格 · 四项任务</strong><div><a href="reports/beyond/beyond.pdf" aria-label="超越表格 PDF">PDF</a><a href="reports/beyond/beyond.svg" aria-label="超越表格 SVG">SVG</a><a href="reports/beyond/beyond.png" aria-label="超越表格 PNG">PNG</a></div></figcaption></figure>
 <figure><a href="reports/real-figures/core.png"><img loading="lazy" src="reports/real-figures/core.png" alt="核心表格 · 模型比较"></a><figcaption><strong>核心表格 · 模型比较</strong><div><a href="reports/real-figures/core.pdf" aria-label="核心表格 · 模型比较 pdf">PDF</a><a href="reports/real-figures/core.svg" aria-label="核心表格 · 模型比较 svg">SVG</a><a href="reports/real-figures/core.png" aria-label="核心表格 · 模型比较 png">PNG</a><a href="reports/real-figures/core.csv" aria-label="核心表格 · 模型比较 csv">CSV</a></div></figcaption></figure>
 <figure><a href="reports/real-figures/core_tasks.png"><img loading="lazy" src="reports/real-figures/core_tasks.png" alt="核心表格 · 分任务结果"></a><figcaption><strong>核心表格 · 分任务结果</strong><div><a href="reports/real-figures/core_tasks.pdf" aria-label="核心表格 · 分任务结果 pdf">PDF</a><a href="reports/real-figures/core_tasks.svg" aria-label="核心表格 · 分任务结果 svg">SVG</a><a href="reports/real-figures/core_tasks.png" aria-label="核心表格 · 分任务结果 png">PNG</a></div></figcaption></figure>
 <figure><a href="reports/real-figures/large.png"><img loading="lazy" src="reports/real-figures/large.png" alt="大规模反馈 · 模型比较"></a><figcaption><strong>大规模反馈 · 模型比较</strong><div><a href="reports/real-figures/large.pdf" aria-label="大规模反馈 · 模型比较 pdf">PDF</a><a href="reports/real-figures/large.svg" aria-label="大规模反馈 · 模型比较 svg">SVG</a><a href="reports/real-figures/large.png" aria-label="大规模反馈 · 模型比较 png">PNG</a><a href="reports/real-figures/large.csv" aria-label="大规模反馈 · 模型比较 csv">CSV</a></div></figcaption></figure>
@@ -44,8 +82,8 @@
 <source src="media/kfm-research-en.mp4" type="video/mp4">
 <track kind="captions" src="media/research-en.vtt" srclang="en" label="English">
 <track kind="subtitles" src="media/research-zh.vtt" srclang="zh-CN" label="简体中文">
-请使用下方 MP4 链接打开视频。</video><p id="video-status" role="status" aria-live="polite"></p></div>
-<nav id="video-chapters" aria-label="视频章节"><p>按章节观看</p>
+请使用下方 MP4 链接打开视频。</video><p id="video-status" class="film-status" role="status" aria-live="polite"></p></div>
+<nav id="video-chapters" class="film-chapters" aria-label="视频章节"><p>按章节观看</p>
 <a href="media/kfm-research-en.mp4#t=0.0" data-time="0.0"><span>00:00</span>研究概览</a>
 <a href="media/kfm-research-en.mp4#t=5.417" data-time="5.417"><span>00:05</span>列错配的影响</a>
 <a href="media/kfm-research-en.mp4#t=16.75" data-time="16.75"><span>00:16</span>本体与图查询</a>
