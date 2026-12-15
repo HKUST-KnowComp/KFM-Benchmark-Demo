@@ -134,6 +134,7 @@
         <div class="km-overline">KFM BENCHMARK　 /　 KNOWLEDGE FOUNDATION MODEL BENCHMARK</div>
         <h1>${T("知识表示 × 模型能力","Knowledge representations × capabilities")}</h1>
         <p>${T("同一份知识换一种表达，模型还能用它预测、推断、优化和决策吗？","Can a model use the same knowledge to predict, infer, optimize and decide when its representation changes?")}</p>
+        <a class="km-pair" href="${base}paired/index.html${lang?"?lang=en":""}">${T("同一事实，四种表达 · 查看五个模型的配对实验","Same facts, four formats · Explore the five-model study")} ↗</a>
       </div><button class="km-language" data-lang-switch>${T("English","中文")}</button></div>
       <div class="km-filters" role="group" aria-label="${T("按任务筛选","Filter tasks")}">${filters}</div>
       <div class="km-key"><div>${[T("任务参照","Reference"),"Qwen3-1.7B","Qwen3-4B",T("并列","Tie")].map((name,i)=>'<span class="km-win'+i+'"><i></i>'+name+'</span>').join("")}</div>
