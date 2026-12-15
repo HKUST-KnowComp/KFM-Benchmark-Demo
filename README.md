@@ -1,5 +1,7 @@
 # Knowledge Foundation Model Benchmark
 
+[Three-minute research guide](demo/guide/index.html?lang=en) · [三分钟研究导览](demo/guide/index.html) · [Matched eight-shot comparison](demo/guide/index.html?lang=en#experiment) · [Technical overview](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/REPORT.md)
+
 [Same facts, four formats](demo/paired/index.html?lang=en) compares three language models on 400 retail pairs and two numeric models with labelled support. Inspect changes caused by format, option order and capacity. [Study and data credits](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/paired.md). Built with Llama. Built with PriorLabs-TabPFN. Non-commercial research only for TabPFN 3.5 results.
 
 [Explore the 4 × 4 matrix](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/?lang=en#taxonomy) · [中文交互矩阵](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#taxonomy) · [Evidence and scope](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/knowledge-map.md)

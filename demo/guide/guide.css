@@ -1,0 +1,62 @@
+:root{--ink:#102f3b;--teal:#016c60;--quiet:#526a71;--line:#d0dfdc;--gold:#efad62}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f5;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;padding:0 clamp(14px,4vw,54px) 36px;margin:auto}
+header,.heading,.foot,.series,.controls,.choice,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
+header a:first-child{margin-right:auto;font-size:17px;text-decoration:none}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+button,select{color:inherit;background:white;font:inherit;border-radius:9px;padding:6px 12px;border:1px solid var(--line);cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #db9038;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.25;letter-spacing:-.035em}
+h1{font-size:clamp(29px,3.6vw,44px);margin:6px 0 10px}
+h2{font-size:clamp(20px,2vw,27px);margin:8px 0}
+small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--teal)}
+#intro{padding:25px 0 20px}
+p{color:var(--quiet)}
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.path button{text-align:left;line-height:1.35;padding:10px 13px}
+.path b{display:block;font:650 12px/1.55 ui-monospace,monospace;opacity:.8}
+#focus{margin:12px 0 20px;border-radius:17px;overflow:hidden;background:var(--ink);color:white;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;padding:clamp(20px,2.6vw,32px)}
+#focus p{color:#dce8e9}
+#focus small{color:#85dfc5}
+#focus a{color:#a4edd9;font-size:14px}
+.foot{border-top:1px solid #40606a;padding-top:14px;grid-column:1/-1}
+.foot div{flex:1;min-width:min(100%,285px)}
+.foot span{color:#93dfca;font-weight:700;margin-right:7px}
+.foot p{font-size:14px}
+.chart{align-self:center;min-width:0}
+.chart p{font-size:13px;margin-bottom:8px}
+.series{flex-wrap:nowrap;margin:8px 0;font-size:14px}
+.series span{width:33%;overflow-wrap:anywhere;line-height:1.2}
+.series strong{text-align:right;min-width:69px}
+.rail{flex:1;background:#35525a;height:11px;border-radius:3px;overflow:hidden}
+.rail i{display:block;height:100%;background:#7ee0c3;border-radius:3px}
+.series:last-child .rail i{background:var(--gold)}
+#experiment{padding:clamp(15px,2.3vw,28px);border-radius:16px;background:white;border:1px solid var(--line);scroll-margin-top:12px}
+.key,.controls,footer{font-size:14px}
+.controls{margin:18px 0;gap:8px}
+.controls label{display:flex;align-items:center;gap:6px}
+.controls select{max-width:100%;font-size:14px;min-width:0}
+#comparison{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 34px}
+#comparison .rail{background:#edf1f3;height:13px}
+#comparison .rail i{background:var(--teal)}
+#comparison .series:first-of-type .rail i{background:#65859f}
+#comparison .series:last-child .rail i{background:#bd7122}
+#comparison .series{margin:15px 0}
+#comparison p{font-size:14px}
+.delta{background:#edf6f2;padding:17px;border-radius:12px}
+.delta b{display:block;font-size:34px;line-height:1.35;color:var(--teal);letter-spacing:-.04em}
+.delta b.negative{color:#a95313}
+.summary{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px}
+.summary p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.grid div{padding:10px 13px;border-radius:9px;background:#f3f6f7;font-size:14px}
+.grid b{display:block;font-size:20px}
+footer{margin:18px 0;color:var(--quiet)}
+footer p{margin-top:10px}
+@media(max-width:820px){.path{grid-template-columns:repeat(3,1fr)}#focus,#comparison{grid-template-columns:1fr}.path button{padding:9px}.controls{align-items:start}.foot{gap:15px}}
+@media(max-width:490px){header{gap:7px}header a:first-child{font-size:14px}header,header button{font-size:12px}header button{padding:4px 7px}.series{font-size:13px;gap:6px}.series span{width:37%}.path button{font-size:13px;padding:7px}.grid{grid-template-columns:1fr}.controls label{width:100%;justify-content:space-between}.controls select{max-width:73%}#focus{padding:16px}#intro{padding:18px 0}p{font-size:14px}}
