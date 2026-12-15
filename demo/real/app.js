@@ -3,7 +3,7 @@
   const data = window.KFM_DATA || { rows: [], sources: [], metadata: {} };
   const views = {
     leaderboard: ["Leaderboard", "Compare quality and runtime across models on a single task."],
-    playground: ["TabPFN Playground", "Change the context budget and compare test errors on the same task and seed."],
+    playground: ["Context Budget Lab", "Change the context budget and compare test errors on the same task and seed."],
     pareto: ["Pareto Explorer", "Find the best quality for a time budget. Change inference splits to study generalization."],
     search: ["Neural Search Explorer", "Replay constrained decoding. Position IDs w1, w2, … replace the original words."],
     posterior: ["Posterior Inference", "Inspect posterior samples and trace convergence on a nonlinear inverse problem."],

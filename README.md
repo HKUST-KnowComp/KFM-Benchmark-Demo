@@ -1,6 +1,10 @@
-# KFM Unified Knowledge Lab
+# Knowledge Foundation Model Benchmark
 
-Interactive demo of unified knowledge representation across graphs, tables, relational databases, Markdown, JSON, PDF, and image text.
+[Explore the 4 × 4 matrix](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/?lang=en#taxonomy) · [中文交互矩阵](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#taxonomy) · [Evidence and scope](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/knowledge-map.md)
+
+Select a representation and a capability to inspect the published study, open questions and relevant metrics. Filter the map by measured, partial or open coverage. The LLM filter highlights only existing language-model studies. The [machine-readable catalog](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/catalog/knowledge-map.json) in the benchmark repository is the source for this view.
+
+The [seven extension studies](demo/extension/index.html) include Jev reference tasks, feedback, uplift, lexical constraints, workbook recalculation, missing keys and robust inference. Classification and uplift results alone do not establish deployed policy value.
 
 **[Open the live demo](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/)** · **[Watch Beyond Tables](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#beyond)** · **[Explore in English](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/beyond/index.html?lang=en)** · **[中文交互视图](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/beyond/index.html?lang=zh)**
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self'; base-uri 'none'">
+  <title>Study Explorer · KFM Benchmark</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122f37'/%3E%3Cpath d='M8 7V25M24 7L8 16L24 25' fill='none' stroke='%2388ecce' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="results.js"></script>
+  <script defer src="studies.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="./index.html">
+        <svg width="34" height="34" aria-hidden="true" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="10" fill="#122f37"/>
+          <path d="M9 10v20M30 9 10 21l20 10M19 16l11 6" stroke="#88ecce" stroke-width="2.5" fill="none"/>
+          <circle cx="30" cy="9" r="3" fill="white"/><circle cx="30" cy="22" r="3" fill="#88ecce"/>
+          <circle cx="30" cy="31" r="3" fill="white"/>
+        </svg>
+        KFM Benchmark <span>Study Explorer</span>
+      </a>
+      <a id="download" download>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6.5 8 10.5 12 6.5 M2 11v3h12v-3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        <span>Download </span>CSV
+      </a>
+    </div>
+    <nav class="wrap" aria-label="Studies"></nav>
+    <div class="hero">
+      <div class="wrap heading">
+        <div>
+          <div class="kicker" id="kicker"></div>
+          <h1 id="title">Study Explorer</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div id="size"></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to inspect these recorded runs.</noscript>
+    <form id="filters" aria-label="Comparison controls"></form>
+    <section id="chart" aria-label="Method comparison"></section>
+    <section id="inspection" aria-label="Per-seed evidence"></section>
+    <section id="diagnostics" aria-label="Protocol details"></section>
+    <section id="summary" aria-label="Paired differences"></section>
+    <aside id="notes" aria-label="Scope and data sources"></aside>
+    <p id="message" aria-live="polite" class="sr"></p>
+  </main>
+  <footer class="wrap">
+    <span><strong>Built with PriorLabs-TabPFN</strong> · For noncommercial research</span>
+    <a href="https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/extension-audit.md">Exposure and weight terms</a>
+    <a href="https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/DATA_LICENSES.md">Data licenses</a>
+    <a href="README.md">Reading guide</a>
+  </footer>
+</body>
+</html>
