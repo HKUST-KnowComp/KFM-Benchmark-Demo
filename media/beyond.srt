@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:06,292
+What happens after TabPFN scores a row? Follow version three point five through four decisions.
+TabPFN 给一行数据打分后会发生什么？来看 3.5 版如何参与四类决策。
+
+2
+00:00:06,292 --> 00:00:13,042
+Across four tasks, we fix the support budget at 256 and average over three random seeds.
+四项任务的支持集预算均为 256，结果取三个随机种子的平均值。
+
+3
+00:00:13,042 --> 00:00:19,667
+First, TabPFN scores possible parts of speech. Six decoders share those same token scores.
+先用 TabPFN 给候选词性打分，再让六种解码器共用这些分数。
+
+4
+00:00:19,667 --> 00:00:24,917
+Viterbi keeps the best path ending in each tag. Beam search keeps up to eight paths.
+维特比算法为每种终止标签保留最优路径，束搜索则最多保留八条候选路径。
+
+5
+00:00:24,917 --> 00:00:30,500
+Some rules connect distant words. An integer program enforces all the constraints together.
+有些规则关联相距很远的词。整数规划会同时满足全部约束。
+
+6
+00:00:30,500 --> 00:00:35,208
+A correct tag earns credit only when the entire sentence satisfies the rules.
+只有整句满足全部规则，其中标对的词才计分。
+
+7
+00:00:35,208 --> 00:00:41,875
+Compare the integer program with unrestricted decoding. Count both the tags it fixes and the ones it breaks.
+对比整数规划与无约束解码，分别统计改对和改错的标签。
+
+8
+00:00:41,875 --> 00:00:48,458
+Next, Qwen3 writes restaurant descriptions. Each description must satisfy a set of wording constraints.
+接下来，Qwen3 生成餐厅描述，每段文字都要满足一组措辞约束。
+
+9
+00:00:48,458 --> 00:00:55,042
+At steps four and sixteen, we keep the leading prefix. TabPFN can choose between two alternatives.
+在第 4 步和第 16 步，保留领先前缀，TabPFN 可从另外两个前缀中择一。
+
+10
+00:00:55,042 --> 00:01:00,750
+That choice changes what the model can write next. A separate experiment reranks finished candidates.
+前缀的选择会影响后续生成。另一项实验只对最终候选重新排序。
+
+11
+00:01:00,750 --> 00:01:07,292
+We measure overlap with reference descriptions. Unfinished outputs and constraint violations score zero.
+我们衡量输出与参考描述的重合度，未完成或违反约束的输出计零分。
+
+12
+00:01:07,292 --> 00:01:13,000
+Now we infer eight hidden quantities from noisy observations. We want their joint distribution.
+现在要从含噪观测推断八个隐变量，目标是估计它们的联合分布。
+
+13
+00:01:13,000 --> 00:01:19,958
+Shuffle each coordinate separately. Its values stay the same, but the relationships between coordinates can change.
+分别打乱各维样本，每维取值保持不变，维度间的依赖关系却可能改变。
+
+14
+00:01:19,958 --> 00:01:25,583
+Starting from joint samples, we try four or sixteen steps of Metropolis–Hastings refinement.
+从联合样本出发，我们尝试用 Metropolis–Hastings 方法再更新 4 步或 16 步。
+
+15
+00:01:25,583 --> 00:01:30,792
+We check distance to the reference posterior, then ask how often the intervals contain the truth.
+先衡量与参考后验的距离，再看区间覆盖真值的频率。
+
+16
+00:01:30,792 --> 00:01:36,375
+Finally, a spreadsheet editor decides which cells to keep, clear, fill, or change by rule.
+最后，表格编辑器要决定哪些单元格该保留、清空、填充或按规则修改。
+
+17
+00:01:36,375 --> 00:01:42,875
+The hybrid editor also considers saved Qwen3 proposals. A tool can select among existing edits.
+混合编辑器还会考虑已保存的 Qwen3 提案，工具可从已有编辑方案中选择。
+
+18
+00:01:42,875 --> 00:01:49,750
+We score each edit twice. First compare formula text, then recalculate and compare the resulting values.
+同一份编辑评分两次，先对比公式原文，再重算并比较结果值。
+
+19
+00:01:49,750 --> 00:01:53,917
+For an editing task to count as correct, every target cell must match.
+一道编辑题要得分，所有目标单元格都必须正确。
+
+20
+00:01:53,917 --> 00:02:00,000
+Follow the score through each decision. Compare methods within a task, using the same inputs and rules.
+从分数追踪到最终决策，在同一任务、相同输入和规则下比较方法。

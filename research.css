@@ -24,3 +24,47 @@
   .hero .core strong{font-size:clamp(23px,7vw,32px)}
   .hero .core>span{white-space:normal}
 }
+
+.hero-actions{gap:12px}
+.hero-actions .primary,.hero-actions .explore{display:inline-flex;justify-content:center;align-items:center;font-size:15px;min-height:50px;padding:12px 19px;font-weight:600}
+.explore{background:#e2f6ec;color:var(--deep);border:1px solid #bce3d0;border-radius:6px;text-decoration:none}
+.hero-actions .primary:hover,.film-links .primary:hover{background:#20533f}
+.explore:hover{background:#c9eedc}
+.hero-more{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;color:var(--deep);font-size:14px}
+.earlier{margin:36px 0 16px}
+.beyond-grid a,.beyond-grid a:last-child{background:linear-gradient(120deg,#eff9f3,#fff)}
+.film-links{display:grid;justify-items:start;gap:14px;padding:24px 0 0 22px;color:var(--deep);font-size:14px}
+.film-links .primary{padding:10px 16px}
+.video-meta>div{flex-wrap:wrap;gap:8px 20px}
+@media(min-width:731px) and (max-width:1000px){
+  .hero{padding-block:52px}
+  .hero-actions .primary,.hero-actions .explore{font-size:14px;padding-inline:12px}
+  .hero .intro{font-size:16px}
+  .film-links{padding-left:12px}
+}
+@media(max-width:730px){
+  header nav{gap:8px;flex-wrap:wrap}
+  .hero{padding-block:36px}
+  .hero h1{font-size:clamp(29px,7.8vw,40px);margin-bottom:16px}
+  .hero .eyebrow{font-size:11px;letter-spacing:1.5px;margin-bottom:12px}
+  .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .hero-actions .primary,.hero-actions .explore{padding:10px 3px;font-size:clamp(12px,3.55vw,15px);min-height:46px}
+  .hero-more{justify-content:space-between;font-size:13px;gap:6px}
+  .film-links{display:flex;align-items:center;flex-wrap:wrap;padding:16px 0 8px;gap:12px 18px;font-size:13px}
+  .film-links .primary{font-size:14px;padding:8px 11px}
+  .film-chapters a{gap:10px;min-height:40px}
+}
+@media(max-width:390px){
+  header nav{font-size:12px}
+  .hero-more{font-size:12px}
+  .film-chapters a{gap:6px;font-size:13px;padding:5px 3px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#beyond{padding-top:40px;scroll-margin-top:-20px}
+#beyond h2{margin-bottom:12px}
+#beyond .section-intro{margin-bottom:22px}
+@media(min-width:1001px) and (max-height:820px){
+  #beyond{padding-top:26px}
+  #beyond .section-head .eyebrow{margin-bottom:6px}
+  #beyond .video-layout,#beyond .video-meta{max-width:calc((100vh - 180px) * 16 / 9 + 246px)}
+}

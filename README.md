@@ -2,20 +2,30 @@
 
 Interactive demo of unified knowledge representation across graphs, tables, relational databases, Markdown, JSON, PDF, and image text.
 
-**[Open the live demo](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/)** · **[Watch the 2-minute walkthrough](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#walkthrough)**
+**[Open the live demo](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/)** · **[Watch Beyond Tables](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#beyond)** · **[Explore in English](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/beyond/index.html?lang=en)** · **[中文交互视图](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/beyond/index.html?lang=zh)**
 
-- [Explore nine interactive research views](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#research) or [open the eleven figure sets](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#figures).
-- Watch the [two-minute research film](media/kfm-research-en.mp4) with English narration, bilingual captions, nine chapters and a [transcript with papers](media/research-transcript.md). The [original Chinese walkthrough](media/kfm-walkthrough-zh.mp4) remains available.
+## Beyond Tables
+
+Watch the [latest two-minute film](media/beyond.mp4) with six chapters, English narration and bilingual subtitles. Download the [subtitles](media/beyond.srt) or read the [transcript](media/beyond.md). The [study report](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/beyond-results.md) and four-task figure ([PNG](reports/beyond/beyond.png), [SVG](reports/beyond/beyond.svg), [PDF](reports/beyond/beyond.pdf)) accompany the film.
+
+Six bilingual views compare sequence tagging, constrained generation, posterior inference and workbook editing. The search animation steps through aggregate results for six decoders. Workbook scores compare source edits and recalculated values for the same patches. The experiment uses one support budget and three random seeds, so it cannot establish a scaling trend. The browser only reads recorded aggregates.
+
+Built with PriorLabs-TabPFN. TabPFN v3.5 results are for **noncommercial research only**. TabPFN v3.5 结果仅供非商业研究使用。
+
+## Research overview and knowledge lab
+
+- [Explore all interactive research views](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#research) or [open the figure gallery](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#figures).
+- Watch the [earlier research overview](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#walkthrough) ([MP4](media/kfm-research-en.mp4)) with English narration, bilingual captions, nine chapters and a [transcript with papers](media/research-transcript.md). The [original Chinese walkthrough](media/kfm-walkthrough-zh.mp4) remains available.
 - Change order constraints and supplier notices to recompute a procurement decision.
 - Inspect typed knowledge units, links, and native evidence.
 - Explore PDF/OCR regions and controlled composition results.
 - Compare measured shared-encoder retrieval and frozen BIRD schema retrieval results.
 
-The new film uses captured browser states and charts of verified results. Both films use synthesized narration. The [research film credits](media/research-transcript.md#methods-and-scope) cover masked replays and third-party results.
+The earlier research overview uses captured browser states and charts of verified results. The films use synthesized narration. The [research film credits](media/research-transcript.md#methods-and-scope) cover masked replays and third-party results.
 
-The procurement scenario is authored demonstration data. Benchmark panels report aggregate measurements and their limitations. The trained encoder shows negative transfer on BIRD schema retrieval; this is not official text-to-SQL execution accuracy. The browser procurement task uses declared rules and mappings.
+The procurement scenario is authored demonstration data. Benchmark panels report aggregate measurements and their limitations. The trained encoder shows negative transfer on BIRD schema retrieval. The study measures retrieval separately from text-to-SQL execution. The browser procurement task uses declared rules and mappings.
 
-The benchmark explorers use recorded measurements and selected illustrative replays from KFM-Benchmark revision `8f07555`. The table-to-query examples were selected after scoring to show how errors propagate. The workbook study compares static edits and does not execute formulas. The site includes no raw workbooks, original sentence text, model weights, private research documents or full test sets.
+The original tabular and knowledge views use recorded measurements and selected illustrative replays from KFM-Benchmark revision `8f07555`. The table-to-query examples were selected after scoring to show how errors propagate. The earlier workbook view compares static edits only. The site includes no raw workbooks, original sentence text, model weights, private research documents or full test sets.
 
 ## Local preview
 
@@ -23,9 +33,9 @@ The benchmark explorers use recorded measurements and selected illustrative repl
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/`. Python is needed only to serve static files; all demo interactions run in the browser. To test video chapter seeking locally, use a static server with HTTP Range support (the standard Python server does not support byte ranges). The deployed GitHub Pages site supports seeking.
+Then open `http://localhost:8000/`. Python serves static files. All demo interactions run in the browser. To test video chapter seeking locally, use a static server with HTTP Range support (the standard Python server does not support byte ranges). The deployed GitHub Pages site supports seeking.
 
-The `.nojekyll` file enables direct static serving through GitHub Pages. Publishing source: `main`, repository root.
+The `.nojekyll` file enables direct static serving through GitHub Pages. GitHub Pages publishes the repository root on `main`.
 
 ## License
 
@@ -33,6 +43,7 @@ Original website code and documentation are distributed under the [MIT License](
 
 The explorers retain the [KFM software license](licenses/KFM-MIT.txt). Built with PriorLabs-TabPFN. TabPFN v3.5 results and aggregates containing them are for noncommercial research only. For tabular data credits, open **Report provenance & data credits** below the [leaderboard](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/real/index.html#leaderboard).
 
+- Beyond Tables uses aggregate measurements. The [study audit](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/beyond-audit.md) covers the data sources, including E2E NLG by Novikova, Dušek and Rieser, UD English EWT and SpreadsheetBench.
 - Masked [UD English EWT](licenses/UD-English-EWT-NOTICE.md) annotation replays and masked [SpreadsheetBench](licenses/SpreadsheetBench-NOTICE.md) examples are KFM adaptations under [CC BY-SA 4.0](licenses/CC-BY-SA-4.0.txt).
 - [OurAirports](licenses/OurAirports-NOTICE.md) examples use public-domain data for research only. Do not use for navigation. The [nonlinear inference](licenses/KFM-Nonlinear-NOTICE.md) workload uses CC0.
 - Feedback source notices cover [Open Bandit](licenses/OpenBandit-NOTICE.md), [KuaiRec](licenses/KuaiRec-NOTICE.md) and [KuaiRand-27K](licenses/KuaiRand-27K-NOTICE.md). Each dataset retains its own terms.
