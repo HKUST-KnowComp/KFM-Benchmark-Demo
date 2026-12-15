@@ -247,7 +247,7 @@
     const state=states[page] ||= {};
     document.documentElement.lang=lang==="zh" ? "zh-CN" : "en";
     const titles={
-      compare:["TabPFN in five research areas","TabPFN 的五项研究对照"],
+      compare:["Five research comparisons","五个研究方向的模型对照"],
       matrix:["Task matrix","任务矩阵"],search:["Inside the decoder","解码器内部"],corrections:["When rules change an answer","规则如何改变答案"],
       posterior:["Posterior inference","后验推断"],workbook:["Workbook editing","工作簿编辑"],context:["The size of the support set","支持集规模"]
     };
