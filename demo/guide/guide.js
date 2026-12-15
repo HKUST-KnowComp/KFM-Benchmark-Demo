@@ -78,6 +78,7 @@ function draw(){
  $("focus").innerHTML=`<div><small>0${step+1} / 06 &nbsp; · &nbsp; ${d[0]}</small><h2>${d[1]}</h2><p>${d[2]}</p></div>
  <div class="chart"><p>${d[3]}</p>${series(d[4],d[5],d[6],d[7])}</div>
  <div class="foot"><div><p><span>${d[8]} · ${T("设计假设","Hypothesis")}</span>${d[9]}</p></div>
+ <a href="../design/index.html${en?"?lang=en":""}#${d[8].toLowerCase()}">${d[8]} · ${T("实测对照","Measured comparison")} ↗</a>
  <a href="${repo}docs/${d[10]}">${T("原始报告","Evidence")} ↗</a>
  ${d[11]?'<a href="'+d[11]+'">'+T("查看实验","Experiment")+' ↗</a>':""}
  ${step===5?'<a href="'+repo+'docs/beyond-results.md">'+T("工作簿","Workbook")+' ↗</a>':""}</div>`;

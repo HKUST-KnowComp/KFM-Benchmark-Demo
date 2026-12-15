@@ -2,6 +2,10 @@
 
 [Three-minute research guide](demo/guide/index.html?lang=en) · [三分钟研究导览](demo/guide/index.html) · [Matched eight-shot comparison](demo/guide/index.html?lang=en#experiment) · [Technical overview](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/REPORT.md)
 
+[Six design experiments](demo/design/index.html?lang=en) · [六项设计实验](demo/design/index.html) · [Methods and data](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/design/README.md)
+
+Explore 17 comparisons across representation, model fusion, calibration, optimization, adaptation and execution feedback. In [message routing](demo/design/index.html?lang=en#g3), calibration cuts costs when human review is available and raises costs when it is disabled under the same 5-to-1 error costs.
+
 [Same facts, four formats](demo/paired/index.html?lang=en) compares three language models on 400 retail pairs and two numeric models with labelled support. Inspect changes caused by format, option order and capacity. [Study and data credits](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/paired.md). Built with Llama. Built with PriorLabs-TabPFN. Non-commercial research only for TabPFN 3.5 results.
 
 [Explore the 4 × 4 matrix](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/?lang=en#taxonomy) · [中文交互矩阵](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#taxonomy) · [Evidence and scope](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/knowledge-map.md)
