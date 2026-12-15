@@ -1,5 +1,11 @@
 # Knowledge Foundation Model Benchmark
 
+[Complementary Multi-Representation](demo/complementary/index.html?lang=en) · [互补考题演示](demo/complementary/index.html)
+
+八家承运商，哪家卸货最省？切换费表、临时通知或线路图，查看最优路线。隐藏任一项，比较所有可见信息相同的情形。这个独立合成示例不含评测样本。
+
+Choose the cheapest carrier across 512 equally weighted dispatch scenarios. With only the visible evidence from a single case and no side information, any missing source caps accuracy at 12.5%. All three together determine one answer. This is a synthetic illustration of an information bound. Run `node demo/complementary/check.cjs` to verify every combination.
+
 [Three-minute research guide](demo/guide/index.html?lang=en) · [三分钟研究导览](demo/guide/index.html) · [Matched eight-shot comparison](demo/guide/index.html?lang=en#experiment) · [Technical overview](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/REPORT.md)
 
 [Training experiments](demo/prototype/index.html?lang=en) · [G1–G3 训练实验](demo/prototype/index.html) · [Protocol and results](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/prototype/README.md)
