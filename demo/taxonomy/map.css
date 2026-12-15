@@ -114,3 +114,5 @@
 #taxonomy .km-stability span+span{color:#ffcb7e}
 
 #taxonomy .km-pair{display:inline-block;margin-top:9px;font-size:14px;font-weight:650;color:var(--teal);text-underline-offset:4px}
+
+#taxonomy .km-pair{margin-right:18px}
