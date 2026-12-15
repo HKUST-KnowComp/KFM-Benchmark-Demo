@@ -8,7 +8,7 @@ Interactive demo of unified knowledge representation across graphs, tables, rela
 
 Watch the [latest two-minute film](media/beyond.mp4) with six chapters, English narration and bilingual subtitles. Download the [subtitles](media/beyond.srt) or read the [transcript](media/beyond.md). The [study report](https://github.com/HKUST-KnowComp/KFM-Benchmark/blob/main/docs/beyond-results.md) and four-task figure ([PNG](reports/beyond/beyond.png), [SVG](reports/beyond/beyond.svg), [PDF](reports/beyond/beyond.pdf)) accompany the film.
 
-Six bilingual views compare sequence tagging, constrained generation, posterior inference and workbook editing. The search animation steps through aggregate results for six decoders. Workbook scores compare source edits and recalculated values for the same patches. The experiment uses one support budget and three random seeds, so it cannot establish a scaling trend. The browser only reads recorded aggregates.
+[Five baseline comparisons](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/demo/beyond/index.html?lang=en#compare) open the interactive study. Seven bilingual views compare sequence tagging, constrained generation, posterior inference and workbook editing. The search animation steps through aggregate results for six decoders. Workbook scores compare source edits and recalculated values for the same patches. The experiment uses one support budget and three random seeds, so it cannot establish a scaling trend. The browser only reads recorded aggregates.
 
 Built with PriorLabs-TabPFN. TabPFN v3.5 results are for **noncommercial research only**. TabPFN v3.5 结果仅供非商业研究使用。
 

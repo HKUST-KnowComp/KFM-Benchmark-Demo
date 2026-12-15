@@ -2,7 +2,7 @@
 <header><a class="brand" href="#"><span class="mark">K</span><span>KFM <b>KNOWLEDGE LAB</b></span></a><nav aria-label="主导航"><a href="#beyond">最新影片</a><a href="#walkthrough">研究概览</a><a href="#workbench">交互实验</a><a href="#representation">查看表示</a><a href="#research">评测结果</a></nav><span class="prototype">KFM Benchmark</span></header>
 <main>
 <section class="hero"><div><p class="eyebrow">KFM BENCHMARK · BEYOND TABLES</p><h1>数据形式不同，<br>知识可以一起计算。</h1><p class="intro">TabPFN 给出分数后，算法怎样选出答案？从序列标注、约束生成到后验推断和工作簿编辑，比较四类任务的准确度与耗时。</p>
-<div class="hero-actions"><a class="primary" href="#beyond" data-watch="beyond-video"><span aria-hidden="true">▶　</span>最新影片 · 2 分钟</a><a class="explore" href="demo/beyond/index.html?lang=zh">超越表格 · 交互实验 ↗</a></div>
+<div class="hero-actions"><a class="primary" href="#beyond" data-watch="beyond-video"><span aria-hidden="true">▶　</span>最新影片 · 2 分钟</a><a class="explore" href="demo/beyond/index.html?lang=zh">五个方向对比 TabPFN ↗</a></div>
 <div class="hero-more"><a href="#research">全部评测视图 ↓</a><a href="#walkthrough">研究概览与早期影片 ↓</a></div>
 <p class="quiet">Built with PriorLabs-TabPFN. TabPFN v3.5 结果仅供非商业研究使用。</p></div><div class="map" aria-label="六类载体汇入统一知识表示，再用于三类任务"><div class="inputs"><span>Graph <i>方向 · 关系</i></span><span>Table <i>行 · 列 · 类型</i></span><span>Relational DB <i>主键 · 外键</i></span><span>Documents <i>PDF · MD · Text</i></span><span>Image <i>区域 · OCR 文字</i></span><span>JSON <i>嵌套 · 类型</i></span></div><div class="convergence"><span class="axis"></span><div class="core"><small>KNOWLEDGE IR</small><strong>Units<br>+ Links</strong><span>native artifacts · provenance</span></div><div class="outputs"><span>Prediction</span><span>Graph ranking</span><span>SQL & joins</span></div></div></div></section>
 <div class="thesis"><span>保留结构</span><span>显式对齐</span><span>共享操作</span><span>证据可追溯</span><small>不同任务沿用各自的评分协议</small></div>
@@ -31,14 +31,15 @@
 </section>
 <section id="research" class="section">
 <div class="section-head"><div><p class="eyebrow">KFM BENCHMARK · INTERACTIVE VIEWS</p><h2>从模型比较到逐步回放</h2></div><a href="#figures">查看科研图集 ↓</a></div>
-<p class="section-intro">“超越表格”的六个中英双语视图展示实测汇总。更多视图提供模型对比与示例回放。无需登录或下载模型。</p>
+<p class="section-intro">“超越表格”的七个中英双语视图展示实测汇总。更多视图提供模型对比与示例回放。无需登录或下载模型。</p>
 <div class="research-grid beyond-grid">
-<a href="demo/beyond/index.html?lang=zh#matrix"><small>01　Task matrix</small><strong>跨任务矩阵 <span>↗</span></strong><p>按任务、评分方式与种子核对实测值。</p></a>
-<a href="demo/beyond/index.html?lang=zh#search"><small>02　Search replay</small><strong>六种解码策略 <span>↗</span></strong><p>逐步比较解码质量、约束满足率与耗时。</p></a>
-<a href="demo/beyond/index.html?lang=zh#corrections"><small>03　Symbolic corrections</small><strong>约束与纠错 <span>↗</span></strong><p>检查修正与新增错误，比较生成重排的影响。</p></a>
-<a href="demo/beyond/index.html?lang=zh#posterior"><small>04　Posterior</small><strong>后验分布对照 <span>↗</span></strong><p>比较边缘抽样、联合抽样与后续细化。</p></a>
-<a href="demo/beyond/index.html?lang=zh#workbook"><small>05　Spreadsheets</small><strong>工作簿重算 <span>↗</span></strong><p>同一批编辑在静态匹配和公式重算下如何得分？</p></a>
-<a href="demo/beyond/index.html?lang=zh#context"><small>06　Context &amp; cost</small><strong>上下文与成本 <span>↗</span></strong><p>核对支持集大小、准备时间和整批运行成本。</p></a>
+<a href="demo/beyond/index.html?lang=zh#compare"><small>01　Five comparisons</small><strong>原基线与 TabPFN <span>↗</span></strong><p>展开五个方向，逐项查看新旧方法的分差及评测口径。</p></a>
+<a href="demo/beyond/index.html?lang=zh#matrix"><small>02　Task matrix</small><strong>跨任务矩阵 <span>↗</span></strong><p>按任务、评分方式与种子核对实测值。</p></a>
+<a href="demo/beyond/index.html?lang=zh#search"><small>03　Search replay</small><strong>六种解码策略 <span>↗</span></strong><p>逐步比较解码质量、约束满足率与耗时。</p></a>
+<a href="demo/beyond/index.html?lang=zh#corrections"><small>04　Symbolic corrections</small><strong>约束与纠错 <span>↗</span></strong><p>检查修正与新增错误，比较生成重排的影响。</p></a>
+<a href="demo/beyond/index.html?lang=zh#posterior"><small>05　Posterior</small><strong>后验分布对照 <span>↗</span></strong><p>比较边缘抽样、联合抽样与后续细化。</p></a>
+<a href="demo/beyond/index.html?lang=zh#workbook"><small>06　Spreadsheets</small><strong>工作簿重算 <span>↗</span></strong><p>同一批编辑在静态匹配和公式重算下如何得分？</p></a>
+<a href="demo/beyond/index.html?lang=zh#context"><small>07　Context &amp; cost</small><strong>上下文与成本 <span>↗</span></strong><p>核对支持集大小、准备时间和整批运行成本。</p></a>
 </div>
 <h3 class="earlier">模型比较与知识任务</h3>
 <div class="research-grid">
