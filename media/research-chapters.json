@@ -1,0 +1,59 @@
+{
+  "duration": 120,
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "研究概览",
+      "title": "Where does an answer go wrong?",
+      "start": 0.0
+    },
+    {
+      "id": "pipeline",
+      "label": "列错配的影响",
+      "title": "One question, three headers",
+      "start": 5.417
+    },
+    {
+      "id": "ontology",
+      "label": "本体与图查询",
+      "title": "From cells to evidence",
+      "start": 16.75
+    },
+    {
+      "id": "leaderboard",
+      "label": "模型与耗时",
+      "title": "Compare on common ground",
+      "start": 28.333
+    },
+    {
+      "id": "search",
+      "label": "动态规划与束搜索",
+      "title": "Can search learn?",
+      "start": 42.667
+    },
+    {
+      "id": "look",
+      "label": "前瞻与整数规划",
+      "title": "Look ahead before pruning",
+      "start": 55.0
+    },
+    {
+      "id": "posterior",
+      "label": "摊销推断与 TTT",
+      "title": "Recover a hidden state",
+      "start": 75.5
+    },
+    {
+      "id": "sheet",
+      "label": "电子表格编辑",
+      "title": "Which cells should change?",
+      "start": 102.25
+    },
+    {
+      "id": "outro",
+      "label": "探索实测结果",
+      "title": "Explore the evidence",
+      "start": 113.333
+    }
+  ]
+}
