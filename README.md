@@ -5,13 +5,13 @@ Interactive demo of unified knowledge representation across graphs, tables, rela
 **[Open the live demo](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/)** · **[Watch the 2-minute walkthrough](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#walkthrough)**
 
 - [Explore nine interactive research views](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#research) or [open the eleven figure sets](https://hkust-knowcomp.github.io/KFM-Benchmark-Demo/#figures).
-- Watch a 2:12 narrated walkthrough with Chinese captions, nine chapters, a transcript and MP4 download.
+- Watch the [two-minute research film](media/kfm-research-en.mp4) with English narration, bilingual captions, nine chapters and a [transcript with papers](media/research-transcript.md). The [original Chinese walkthrough](media/kfm-walkthrough-zh.mp4) remains available.
 - Change order constraints and supplier notices to recompute a procurement decision.
 - Inspect typed knowledge units, links, and native evidence.
 - Explore PDF/OCR regions and controlled composition results.
 - Compare measured shared-encoder retrieval and frozen BIRD schema retrieval results.
 
-The video combines actual browser interactions with workflow diagrams and previously verified benchmark summaries. Narration is synthesized in Chinese.
+The new film uses captured browser states and charts of verified results. Both films use synthesized narration. The [research film credits](media/research-transcript.md#methods-and-scope) cover masked replays and third-party results.
 
 The procurement scenario is authored demonstration data. Benchmark panels report aggregate measurements and their limitations. The trained encoder shows negative transfer on BIRD schema retrieval; this is not official text-to-SQL execution accuracy. The browser procurement task uses declared rules and mappings.
 
