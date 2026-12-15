@@ -112,3 +112,5 @@
 #taxonomy .km-stability{margin:8px 0 12px;font-size:12px;color:#bbd0d5}
 #taxonomy .km-stability span{font-weight:650;font-size:13px;color:#8beaCE;font-variant-numeric:tabular-nums}
 #taxonomy .km-stability span+span{color:#ffcb7e}
+
+#taxonomy .km-pair{display:inline-block;margin-top:9px;font-size:14px;font-weight:650;color:var(--teal);text-underline-offset:4px}
